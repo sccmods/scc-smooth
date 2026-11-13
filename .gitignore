@@ -1,0 +1,21 @@
+# Build output
+build/
+*.obj
+*.pdb
+*.ilk
+*.exp
+*.lib
+*.asi
+*.exe
+*.dll
+
+# Data made from the game's own files (never published)
+*.idx
+*.umd
+*.u
+
+# Editor leftovers
+*.bak
+*.tmp
+.vs/
+.vscode/
