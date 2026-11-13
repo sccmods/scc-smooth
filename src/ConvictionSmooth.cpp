@@ -102,7 +102,7 @@ void LoadConfig() {
     const char* s = "Smooth";
     char buf[32];
     g_cfg.enabled = GetPrivateProfileIntA(s, "Enabled", 1, ini) != 0;
-    g_cfg.fps = Clamp(ReadFloat(s, "TargetFPS", 60), 30, 240);
+    g_cfg.fps = Clamp(ReadFloat(s, "TargetFPS", 60), 30, 500);
     GetPrivateProfileStringA(s, "Camera", "Interpolate", buf, sizeof(buf), ini);
     g_cfg.cam = !_stricmp(buf, "Hold") ? CAM_Hold : !_stricmp(buf, "Extrapolate") ? CAM_Extrapolate : CAM_Interpolate;
     g_cfg.orbit = GetPrivateProfileIntA(s, "Orbit", 1, ini) != 0;
