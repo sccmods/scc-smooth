@@ -13,7 +13,6 @@ da=FLYDENDE CO-OP
 ru=ПЛАВНЫЙ КООПЕРАТИВ
 uk=ПЛАВНИЙ КООПЕРАТИВ
 zh=平滑合作
-ar=تعاوني سلس
 
 en=Draws extra frames between co-op simulation steps for a smoother camera.
 fr=Affiche des images en plus entre les pas de simulation de la coop pour une caméra plus fluide.
@@ -27,7 +26,6 @@ da=Tegner ekstra billeder mellem co-op-simuleringstrin for et mere flydende kame
 ru=Рисует дополнительные кадры между шагами симуляции в кооперативе для более плавной камеры.
 uk=Малює додаткові кадри між кроками симуляції в кооперативі для плавнішої камери.
 zh=在合作模拟步进之间绘制额外帧，使镜头更平滑。
-ar=يرسم إطارات إضافية بين خطوات محاكاة التعاوني لكاميرا أكثر سلاسة.
 
 en=ENABLE
 fr=ACTIVER
@@ -41,7 +39,6 @@ da=AKTIVÉR
 ru=ВКЛЮЧИТЬ
 uk=УВІМКНУТИ
 zh=启用
-ar=تفعيل
 
 en=Turns this mod's effect on.
 fr=Active l'effet de ce mod.
@@ -55,7 +52,6 @@ da=Slår moddens effekt til.
 ru=Включает эффект этого мода.
 uk=Вмикає дію цього моду.
 zh=开启此模组的效果。
-ar=يشغل تأثير هذا التعديل.
 
 en=FRAME RATE
 fr=FRÉQUENCE D'IMAGES
@@ -69,7 +65,6 @@ da=BILLEDHASTIGHED
 ru=ЧАСТОТА КАДРОВ
 uk=ЧАСТОТА КАДРІВ
 zh=帧率
-ar=معدل الإطارات
 
 en=The frame rate to aim for.
 fr=Fréquence d'images visée.
@@ -83,7 +78,6 @@ da=Den billedhastighed, der sigtes efter.
 ru=Целевая частота кадров.
 uk=Цільова частота кадрів.
 zh=目标帧率。
-ar=معدل الإطارات المستهدف.
 
 en=CAMERA
 fr=CAMÉRA
@@ -97,7 +91,6 @@ da=KAMERA
 ru=КАМЕРА
 uk=КАМЕРА
 zh=镜头
-ar=الكاميرا
 
 en=SMOOTH
 fr=LISSÉE
@@ -111,7 +104,6 @@ da=GLAT
 ru=СГЛАЖИВАНИЕ
 uk=ЗГЛАДЖУВАННЯ
 zh=平滑
-ar=تنعيم
 
 en=PREDICT
 fr=PRÉDITE
@@ -125,7 +117,6 @@ da=FORUDSIG
 ru=ПРОГНОЗ
 uk=ПРОГНОЗ
 zh=预测
-ar=تنبؤ
 
 en=REPEAT
 fr=RÉPÉTÉE
@@ -139,7 +130,6 @@ da=GENTAG
 ru=ПОВТОР
 uk=ПОВТОР
 zh=重复
-ar=تكرار
 
 en=SMOOTH lags one step, PREDICT can overshoot.
 fr=LISSÉE a un pas de retard, PRÉDITE peut aller trop loin.
@@ -153,7 +143,6 @@ da=GLAT halter et trin bagefter, FORUDSIG kan skyde over.
 ru=«СГЛАЖИВАНИЕ» отстает на шаг, «ПРОГНОЗ» может проскакивать.
 uk=ЗГЛАДЖУВАННЯ відстає на крок, ПРОГНОЗ може проскакувати.
 zh=“平滑”滞后一步，“预测”可能过冲。
-ar=تنعيم يتأخر خطوة، وتنبؤ قد يتجاوز الهدف.
 
 en=ORBIT
 fr=ORBITE
@@ -167,7 +156,6 @@ da=KREDSNING
 ru=ОРБИТА
 uk=ОРБІТА
 zh=环绕
-ar=الدوران
 
 en=Turn the camera around your character, not on the spot.
 fr=La caméra tourne autour de votre personnage, pas sur place.
@@ -181,7 +169,6 @@ da=Drej kameraet rundt om din figur, ikke på stedet.
 ru=Камера вращается вокруг персонажа, а не на месте.
 uk=Повертати камеру навколо персонажа, а не на місці.
 zh=镜头围绕角色转动，而非原地转动。
-ar=تدوير الكاميرا حول شخصيتك لا في مكانها.
 
 en=DRAW WHILE WAITING
 fr=AFFICHER PENDANT L'ATTENTE
@@ -195,7 +182,6 @@ da=TEGN UNDER VENTETID
 ru=РИСОВАТЬ ПРИ ОЖИДАНИИ
 uk=МАЛЮВАТИ В ОЧІКУВАННІ
 zh=等待时绘制
-ar=الرسم أثناء الانتظار
 
 en=Also draw while waiting for your partner.
 fr=Affiche aussi des images en attendant votre équipier.
@@ -209,7 +195,6 @@ da=Tegn også, mens du venter på din makker.
 ru=Рисовать кадры и пока ждете напарника.
 uk=Малювати також під час очікування напарника.
 zh=等待队友时也绘制画面。
-ar=الرسم أيضا أثناء انتظار شريكك.
 
 en=PRECISE WAIT
 fr=ATTENTE PRÉCISE
@@ -223,7 +208,6 @@ da=PRÆCIS VENTETID
 ru=ТОЧНОЕ ОЖИДАНИЕ
 uk=ТОЧНЕ ОЧІКУВАННЯ
 zh=精确等待
-ar=انتظار دقيق
 
 en=Exact 1 ms waits so extra frames start on time.
 fr=Attentes exactes de 1 ms pour que les images en plus partent à l'heure.
@@ -237,7 +221,6 @@ da=Præcise ventetider på 1 ms, så ekstra billeder starter til tiden.
 ru=Точные паузы по 1 ms, чтобы дополнительные кадры начинались вовремя.
 uk=Точні паузи по 1 ms, щоб додаткові кадри починалися вчасно.
 zh=精确的 1 ms 等待，使额外帧准时开始。
-ar=انتظار دقيق بمقدار 1 ms لتبدأ الإطارات الإضافية في وقتها.
 
 en=MAX FRAME TIME
 fr=TEMPS D'IMAGE MAX
@@ -251,7 +234,6 @@ da=MAKS. BILLEDTID
 ru=МАКС. ВРЕМЯ КАДРА
 uk=МАКС. ЧАС КАДРУ
 zh=最大帧耗时
-ar=أقصى زمن للإطار
 
 en=Skip extra frames slower than this.
 fr=Saute les images en plus plus lentes que cette valeur.
@@ -265,7 +247,6 @@ da=Spring ekstra billeder, der er langsommere end dette, over.
 ru=Пропускать дополнительные кадры, которые рисуются дольше.
 uk=Пропускати додаткові кадри, повільніші за це.
 zh=跳过慢于此时间的额外帧。
-ar=تخطي الإطارات الإضافية الأبطأ من هذا.
 
 en=SAFETY MARGIN
 fr=MARGE DE SÉCURITÉ
@@ -279,7 +260,6 @@ da=SIKKERHEDSMARGIN
 ru=ЗАПАС ВРЕМЕНИ
 uk=ЗАПАС ЧАСУ
 zh=安全余量
-ar=هامش الأمان
 
 en=Spare time left before each step.
 fr=Temps laissé en réserve avant chaque pas.
@@ -293,7 +273,6 @@ da=Tid til overs før hvert trin.
 ru=Время, оставляемое в запасе перед каждым шагом.
 uk=Резерв часу перед кожним кроком.
 zh=每一步前预留的时间。
-ar=وقت احتياطي يترك قبل كل خطوة.
 
 en=CUT ANGLE
 fr=ANGLE DE COUPURE
@@ -307,7 +286,6 @@ da=KLIPVINKEL
 ru=ПОРОГ ПОВОРОТА
 uk=ПОРІГ ПОВОРОТУ
 zh=切换角度
-ar=زاوية القطع
 
 en=Bigger turns in one step are not smoothed.
 fr=Les rotations plus grandes en un pas ne sont pas lissées.
@@ -321,7 +299,6 @@ da=Større drejninger i ét trin udjævnes ikke.
 ru=Более резкие повороты за один шаг не сглаживаются.
 uk=Більші повороти за один крок не згладжуються.
 zh=单步内更大的转向不做平滑。
-ar=الدورانات الأكبر في خطوة واحدة لا تنعم.
 
 en=CUT DISTANCE
 fr=DISTANCE DE COUPURE
@@ -335,7 +312,6 @@ da=KLIPAFSTAND
 ru=ПОРОГ СДВИГА
 uk=ПОРІГ ВІДСТАНІ
 zh=切换距离
-ar=مسافة القطع
 
 en=Bigger camera jumps in one step are not smoothed.
 fr=Les sauts de caméra plus grands en un pas ne sont pas lissés.
@@ -349,4 +325,3 @@ da=Større kameraspring i ét trin udjævnes ikke.
 ru=Более крупные скачки камеры за один шаг не сглаживаются.
 uk=Більші стрибки камери за один крок не згладжуються.
 zh=单步内更大的镜头跳跃不做平滑。
-ar=قفزات الكاميرا الأكبر في خطوة واحدة لا تنعم.
