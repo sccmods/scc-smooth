@@ -2,6 +2,8 @@
 
 Draws extra frames between co-op simulation steps for a smoother camera.
 
+Game versions: retail 1.04 and Ubisoft Connect. On any other version it changes nothing (see its log).
+
 ## Install
 
 In [SCC Mod Manager](https://github.com/sccmods/modmanager), press **+** and pick **SMOOTH CO-OP**.

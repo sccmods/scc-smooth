@@ -18,6 +18,7 @@
 // extra frame and restored if it moved, and a change of the step counter turns the mod off.
 // Threaded rendering (l3d-thread) needs the frame-boundary swap, so extra frames are skipped then.
 // Actor (tier 2) and bone (tier 3) interpolation are not implemented.
+// Builds: retail 1.04 and Ubisoft Connect 2015 (addresses above are retail; the table below has both).
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
@@ -38,18 +39,22 @@ using scc::WriteCodeAtomic;
 namespace {
 
 // ---------------------------------------------------------------------------------------------
-// Game addresses (Conviction_game.exe 1.04, image base 0x400000, no ASLR)
+// Game addresses (Conviction_game.exe, image base 0x400000, no ASLR): retail 1.04, Ubisoft Connect
+// 2015; 0 on any other build
 // ---------------------------------------------------------------------------------------------
-constexpr DWORD SITE_WaitStep = 0x007C3526;  // E8 sleep, step state 1 (before the next step time)
-constexpr DWORD SITE_WaitPeer = 0x007C344B;  // E8 sleep, step state 2 (a peer's input missing)
-constexpr DWORD FN_Sleep = 0x00447065;       // void __cdecl(float seconds)
-constexpr DWORD SITE_Render = 0x00795E54;    // E8 in UGameEngine::Draw
-constexpr DWORD FN_Render = 0x00789A6D;      // void __cdecl(ViewCtx*): builds and (immediate) presents
-constexpr DWORD FN_GetEngine = 0x00792C63;   // UEngine* __cdecl()
-constexpr DWORD FN_Threaded = 0x007875DE;    // bool __cdecl(): render thread in use
-constexpr DWORD G_SyncSim = 0x0142DBA0;
-constexpr DWORD G_NetSession = 0x0142DFC4;
-constexpr DWORD G_FrameNumber = 0x01266038;  // incremented once per engine tick (not by Draw)
+const DWORD SITE_WaitStep = scc::VA(0x007C3526, 0x007C3A01);  // E8 sleep, step state 1 (before the next step time)
+const DWORD SITE_WaitPeer = scc::VA(0x007C344B, 0x007C3926);  // E8 sleep, step state 2 (a peer's input missing)
+const DWORD FN_Sleep = scc::VA(0x00447065, 0x00447944);       // void __cdecl(float seconds)
+const DWORD SITE_Render = scc::VA(0x00795E54, 0x007960DA);    // E8 in UGameEngine::Draw
+const DWORD FN_Render = scc::VA(0x00789A6D, 0x00789D33);      // void __cdecl(ViewCtx*): builds and (immediate) presents
+const DWORD FN_GetEngine = scc::VA(0x00792C63, 0x00792ECC);   // UEngine* __cdecl()
+const DWORD FN_Threaded = scc::VA(0x007875DE, 0x007878EE);    // bool __cdecl(): render thread in use
+const DWORD G_SyncSim = scc::VA(0x0142DBA0, 0x0142EC60);
+const DWORD G_NetSession = scc::VA(0x0142DFC4, 0x0142F084);
+const DWORD G_FrameNumber = scc::VA(0x01266038, 0x012670D8);  // incremented once per engine tick (not by Draw)
+// The 1 ms sleep's float constant, pushed before both wait sleeps.
+const char* const SIG_Wait = scc::GameBuild() == scc::BUILD_UBI2015 ? "D9 05 C8 48 14 01 51 D9 1C 24 E8"
+                                                                     : "D9 05 68 54 F4 00 51 D9 1C 24 E8";
 
 constexpr DWORD SS_Step = 0x70;   // step counter
 constexpr DWORD SS_State = 0x7C;  // 3 = running
@@ -512,12 +517,14 @@ struct Site {
 
 bool Install() {
     const Site sites[] = {
-        {SITE_WaitStep, "D9 05 68 54 F4 00 51 D9 1C 24 E8", 10, FN_Sleep, reinterpret_cast<void*>(&SleepStep),
-         "step-wait sleep"},
-        {SITE_WaitPeer, "D9 05 68 54 F4 00 51 D9 1C 24 E8", 10, FN_Sleep, reinterpret_cast<void*>(&SleepPeer),
-         "peer-wait sleep"},
+        {SITE_WaitStep, SIG_Wait, 10, FN_Sleep, reinterpret_cast<void*>(&SleepStep), "step-wait sleep"},
+        {SITE_WaitPeer, SIG_Wait, 10, FN_Sleep, reinterpret_cast<void*>(&SleepPeer), "peer-wait sleep"},
         {SITE_Render, "8D 44 24 10 50 E8", 5, FN_Render, reinterpret_cast<void*>(&SmoothRender), "Draw render call"},
     };
+    if (scc::GameBuild() == scc::BUILD_UNKNOWN) {
+        Log("Not available on this Conviction_game.exe build (%s); nothing patched", scc::BuildName(scc::GameBuild()));
+        return false;
+    }
     PatchLock lock;
     for (const Site& s : sites) {
         if (!CheckBytes(s.at - s.back, s.sig)) {
@@ -555,9 +562,12 @@ BOOL APIENTRY DllMain(HMODULE module, DWORD reason, LPVOID) {
     LoadConfig();
     if (g_cfg.log) g_log = OpenLog(g_dir, "ConvictionSmooth");
     LogConfig("ConvictionSmooth 1 loaded");
+    Log("Game build: %s", scc::BuildName(scc::GameBuild()));
     g_installed = Install();
-    Log(g_installed ? "Hooks installed (step-wait 007C3526, peer-wait 007C344B, render 00795E54)"
-                    : "Not installed; the game runs unchanged");
+    if (g_installed)
+        Log("Hooks installed (step-wait %08lX, peer-wait %08lX, render %08lX)", SITE_WaitStep, SITE_WaitPeer, SITE_Render);
+    else
+        Log("Not installed; the game runs unchanged");
     return TRUE;
 }
 
