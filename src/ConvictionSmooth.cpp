@@ -53,7 +53,7 @@ const DWORD G_SyncSim = scc::VA(0x0142DBA0, 0x0142EC60);
 const DWORD G_NetSession = scc::VA(0x0142DFC4, 0x0142F084);
 const DWORD G_FrameNumber = scc::VA(0x01266038, 0x012670D8);  // incremented once per engine tick (not by Draw)
 // The 1 ms sleep's float constant, pushed before both wait sleeps.
-const char* const SIG_Wait = scc::GameBuild() == scc::BUILD_UBI2015 ? "D9 05 C8 48 14 01 51 D9 1C 24 E8"
+const char* const SIG_Wait = scc::UbiLayout() ? "D9 05 C8 48 14 01 51 D9 1C 24 E8"
                                                                      : "D9 05 68 54 F4 00 51 D9 1C 24 E8";
 
 constexpr DWORD SS_Step = 0x70;   // step counter
